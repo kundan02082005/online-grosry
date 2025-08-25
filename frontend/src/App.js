@@ -383,8 +383,18 @@ const GroceryStore = () => {
 
       {/* Checkout Modal */}
       {showCheckout && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-60 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-2xl">
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setShowCheckout(false);
+            }
+          }}
+        >
+          <div 
+            className="bg-white rounded-lg p-6 w-full max-w-md shadow-2xl relative z-60"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h2 className="text-xl font-semibold mb-4 text-gray-900">Checkout</h2>
             
             <div className="space-y-4 mb-6">
@@ -426,7 +436,7 @@ const GroceryStore = () => {
               </Button>
               <Button 
                 onClick={handleCheckout}
-                className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white"
+                className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white relative z-70"
               >
                 <CheckCircle className="h-4 w-4 mr-2" />
                 Place Order
